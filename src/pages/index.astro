@@ -1,0 +1,368 @@
+---
+import Frame from '../layouts/Frame.astro';
+import Pic from '../components/Pic.astro';
+import Ask from '../components/Ask.astro';
+import meta from '../data/images.json';
+import { site, services } from '../data/site.js';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: `${site.url}/`,
+  name: site.name,
+  publisher: { '@id': `${site.url}/#company` },
+  inLanguage: 'en-US',
+}];
+const svc = services.filter((s) => s.kind === 'service');
+
+const gallery = [
+  { img: 'wauwatosa-kneewall-attic-foam', alt: 'Spray foam across attic roof slopes and kneewall framing', cap: 'Attic and half-story insulation' },
+  { img: 'wauwatosa-installer-ladder-wall', alt: 'Installer on a ladder spraying foam into wall framing', cap: 'Wall cavity spray foam' },
+  { img: 'wauwatosa-open-cell-roof-deck', alt: 'Soft spray foam on a roof deck between rafters', cap: 'Open-cell spray foam' },
+  { img: 'wauwatosa-basement-wall-foam', alt: 'Basement foundation walls with spray foam behind framing', cap: 'Closed-cell spray foam' },
+  { img: 'wauwatosa-garage-framing', alt: 'Garage with open stud walls and an overhead door', cap: 'Garage insulation' },
+  { img: 'wauwatosa-commercial-steel-building', alt: 'Steel-framed building interior with metal panels', cap: 'Commercial and metal buildings' },
+  { img: 'wauwatosa-new-construction-foam-room', alt: 'New room framing with spray foam in walls and ceiling', cap: 'New construction' },
+  { img: 'wauwatosa-installer-ceiling-joists', alt: 'Installer on a ladder spraying foam between ceiling joists', cap: 'Overhead application' },
+  { img: 'wauwatosa-blown-in-attic', alt: 'Loose-fill insulation being blown onto an attic floor', cap: 'Blown-in attic insulation' },
+];
+
+const faqs = [
+  { q: 'What does spray foam insulation cost in Wauwatosa?', a: 'It depends on the area, the type of foam, the thickness, access and how much preparation an older house needs. We do not quote fixed prices without seeing the building. The <a href="/guides/spray-foam-insulation-cost/">cost guide</a> explains each factor, and assessments are free.' },
+  { q: 'Can you insulate the plaster walls of an old house without tearing them out?', a: 'Usually, by dense-packing blown-in insulation through small holes, often from outside under lifted siding. The wiring and wall construction need to be checked first. Spray foam is only possible where a wall is opened.' },
+  { q: 'My upstairs rooms are cold in winter and hot in summer. What is wrong?', a: 'In a bungalow, Cape Cod or other story-and-a-half house, the sloped ceilings, kneewalls and side attics around those rooms are usually poorly insulated and leaky. See <a href="/insulation/attic-spray-foam/">attic spray foam</a>.' },
+  { q: 'Is spray foam or blown-in insulation better for my attic?', a: 'For an open, vented attic over a flat ceiling, sealing plus blown-in insulation is usually the better value. Foam at the roofline suits half-story attics, attics with ducts, and roofs that cannot be vented.' },
+  { q: 'Should I insulate the inside of a brick wall?', a: 'It depends on whether the wall is brick veneer over a wood frame or solid masonry. Insulating the inside of solid masonry changes how it dries and can raise freeze-thaw risk, so we are cautious and assess each wall.' },
+  { q: 'Do you deal with knob-and-tube wiring?', a: 'We do not do electrical work, but we check for it. Old wiring should be evaluated by an electrician before any insulation covers it.' },
+  { q: 'Do you insulate garages and commercial buildings?', a: 'Yes: rooms over garages, detached workshops, storefronts, offices and steel buildings, among others.' },
+  { q: 'How long do we need to stay out after spray foam?', a: 'The sprayed area must stay empty during application and for the re-occupancy period set by the foam manufacturer. We tell you that time in advance. Blown-in insulation has no re-entry period.' },
+];
+---
+<Frame
+  title="Spray Foam Insulation Wauwatosa WI | Older Homes & Commercial"
+  description="Spray foam insulation in Wauwatosa, WI for older and newer homes, attics, garages, additions and commercial buildings. Open-cell, closed-cell and blown-in. Free quotes."
+  schema={schema}
+  quoteHeading="Tell us about your house or building"
+>
+  <section class="hero">
+    <div class="row">
+      <div class="hero__grid">
+        <div>
+          <p class="kicker">Wauwatosa, Wisconsin · Homes and commercial</p>
+          <h1>Spray Foam Insulation in Wauwatosa, WI <span>for houses built long before insulation was</span></h1>
+          <p class="lede">Wauwatosa Spray Foam Insulation seals and insulates homes, additions, garages and commercial buildings across the city. We use open-cell foam, closed-cell foam and blown-in insulation, and we choose between them by looking at how your building is actually put together.</p>
+          <div class="hero__actions">
+            <a class="btn btn--brick" href="#get-a-quote">Get a Free Quote</a>
+            <a class="btn btn--plain" href="/insulation/">Browse services</a>
+          </div>
+          <ul class="ticks">
+            <li>Attics, half-story rooms, rim joists, walls, garages and roof decks</li>
+            <li>Estimates that state material, thickness and R-value for each area</li>
+            <li>Advice that respects plaster, brick and old wiring</li>
+          </ul>
+        </div>
+        <div class="hero__art">
+          <Pic class="hero__main" name="wauwatosa-tudor-home-winter" alt="Brick and half-timbered house with a red door and snow across the front lawn" eager sizes="(min-width: 900px) 46vw, 100vw" />
+          <Pic class="hero__inset" name="wauwatosa-installer-floor-foam" alt="Installer in coveralls spraying foam into floor framing" sizes="(min-width: 900px) 20vw, 44vw" />
+          <p class="hero__tag">About a third of Wauwatosa homes were built in 1939 or earlier.</p>
+        </div>
+      </div>
+      <nav class="eras" aria-label="Find advice for your house">
+        <a href="/insulation/residential/#houses-built-before-1940"><small>Before 1940</small><b>Bungalows and period revivals</b><span>Plaster walls, balloon framing, half-story attics, brick.</span></a>
+        <a href="/insulation/residential/#houses-built-from-the-1940s-through-the-1950s"><small>1940s and 1950s</small><b>Capes, colonials and ranches</b><span>Thin attics, bare rim joists, kneewall upper floors.</span></a>
+        <a href="/insulation/new-construction/"><small>Today</small><b>Additions and rebuilds</b><span>Open framing, insulated properly the first time.</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="row twocol">
+      <div>
+        <p class="kicker">Who we are</p>
+        <h2>An insulation contractor for an older city</h2>
+        <p>Wauwatosa's 2023 housing study counted roughly a third of the city's homes as built in 1939 or earlier, and more than a third again between 1940 and 1959. Most of the houses here are older than the insulation standards that would apply to them today, and that changes what good insulation work looks like.</p>
+        <p>An older house has plaster you want to keep, framing that leaks air from the basement to the attic, upstairs rooms tucked under the roof, and sometimes wiring that should not be buried. A newer house has its own weak spots: rooms over garages, cathedral ceilings, recessed lights by the dozen. We work on both, and we tailor the plan to the building in front of us.</p>
+        <p>In practice that means most of our jobs are a combination. A typical older-house project might seal and dense-pack the walls through the siding, foam the rim joist in the basement, insulate the half-story slopes with closed-cell foam, and blow loose fill into the small attic above. A typical newer-house project might focus on the room over the garage and the attic. Each piece is priced separately in the estimate, so you can do it all at once or in stages as budget and remodeling plans allow.</p>
+        <p><a href="/about/">More about us</a></p>
+      </div>
+      <div>
+        <h3>Residential</h3>
+        <p>Bungalows, foursquares, Tudor and Colonial Revival homes, Cape Cods, ranches, split-levels and new rebuilds. Most projects focus on the attic or half-story, the rim joist and basement, problem rooms, and walls that can be dense-packed or are being opened.</p>
+        <p><a href="/insulation/residential/">Residential spray foam insulation</a></p>
+        <h3 style="margin-top:1.8rem">Commercial</h3>
+        <p>Historic storefronts in the Village, offices and clinics, restaurants, workshops and steel buildings. Most commercial work happens during renovations, so it is planned around the business, other trades and the fire-protection rules for foam.</p>
+        <p><a href="/insulation/commercial/">Commercial spray foam insulation</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ink" aria-labelledby="checks-title">
+    <div class="row twocol">
+      <div>
+        <p class="kicker">Before you call</p>
+        <h2 id="checks-title">Four things you can check yourself this weekend</h2>
+        <p>You do not need any tools beyond a flashlight and a tape measure to learn a lot about how your house is insulated. Whatever you find, write it down and include it in your quote request. It helps us prepare, and it helps you judge whatever any contractor tells you.</p>
+        <p>None of these checks involves disturbing anything. If you see loose, pebbly, gray-gold insulation in the attic, do not handle it: it may be vermiculite, which should be tested before anyone touches it.</p>
+      </div>
+      <ol class="notes notes--two">
+        <li><h3>1. Measure the attic</h3><p>From the hatch, measure the depth of insulation in a few spots. A few inches means there is a lot of room for improvement. Note dark streaks on fiberglass: they show where air has been leaking through.</p></li>
+        <li><h3>2. Look at the rim joist</h3><p>In an unfinished basement, shine a light where the floor joists sit on the foundation. Daylight, cobwebs moving in a draft or bare wood all point to an easy, worthwhile fix.</p></li>
+        <li><h3>3. Check an outlet on an outside wall</h3><p>On a cold, windy day, hold the back of your hand near an outlet or switch plate on an exterior wall. A noticeable draft suggests empty or leaky wall cavities.</p></li>
+        <li><h3>4. Watch the roof after snow</h3><p>A day or two after snowfall, look for bare patches on the roof and icicles at the eaves. Snow melting unevenly shows where heat is escaping.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--sand" aria-labelledby="services-title">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Services</p>
+        <h2 id="services-title">What we insulate</h2>
+        <p>Each service has its own page that explains the work in detail, including the cases where we would point you elsewhere.</p>
+      </div>
+      <ul class="zig">
+        {svc.map((s) => (
+          <li>
+            <Pic name={s.img} alt={s.alt} sizes="220px" />
+            <div><h3><a href={s.path}>{s.nav}</a></h3><p>{s.blurb}</p></div>
+            <span class="zig__arrow" aria-hidden="true">→</span>
+          </li>
+        ))}
+      </ul>
+      <p style="margin-top:1.8rem">Collecting estimates? Read <a href="/guides/spray-foam-insulation-cost/">what drives the cost of insulation</a> and the <a href="/guides/open-cell-vs-closed-cell-spray-foam/">open-cell vs. closed-cell comparison</a> first, or see <a href="/insulation/">all services on one page</a>.</p>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="row twocol twocol--mid">
+      <figure class="pic pic--frame">
+        <Pic name="wauwatosa-foamed-room-walls-ceiling" alt="Room with spray foam filling every wall cavity and covering the ceiling" />
+        <figcaption>Illustrative photo of a room insulated with spray foam.</figcaption>
+      </figure>
+      <div>
+        <p class="kicker">The material</p>
+        <h2>What spray foam is, and why it is different</h2>
+        <p>Spray polyurethane foam is mixed on site from two liquids pumped through heated hoses to a spray gun. Within seconds of landing, it expands, bonds to the framing and hardens.</p>
+        <p>That bond is the point. Fiberglass and loose fill slow heat moving through them, but air moves through and around them. In a Wauwatosa winter, warm air rises through a house and escapes at the top while cold air is pulled in at the bottom, carrying heat and moisture with it. Foam closes those paths. At its rated thickness it is an air barrier as well as insulation.</p>
+        <p>It is also the most expensive common insulation, and it needs open framing to be sprayed into. So we use it where its strengths count: rim joists, foundations, shallow half-story slopes, floors over garages, roof decks and opened walls. Elsewhere, sealing plus blown-in insulation often does the same job for less.</p>
+        <p><a class="btn btn--plain" href="/insulation/spray-foam/">How spray foam works</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sage" aria-labelledby="foams-title">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Two foams</p>
+        <h2 id="foams-title">Open-cell and closed-cell, compared</h2>
+        <p>Same family, very different behavior once cured. Approximate R-values below are from the U.S. Environmental Protection Agency; product-specific values come from each manufacturer's data sheet.</p>
+      </div>
+      <div class="spec">
+        <div>
+          <h3>Open-cell</h3>
+          <p>Light and soft. Fills deep cavities completely and quiets rooms.</p>
+          <dl>
+            <dt>Density</dt><dd>About 0.5 lb per cubic foot</dd>
+            <dt>R-value</dt><dd>About R-3.5 per inch</dd>
+            <dt>Vapor</dt><dd>Passes through; needs a room-side vapor retarder on exterior assemblies here</dd>
+            <dt>Water</dt><dd>Can absorb it; dry locations only</dd>
+            <dt>Typical uses</dt><dd>Two-by-six walls in additions, deep roof framing, interior walls and floors</dd>
+          </dl>
+          <a href="/insulation/open-cell-spray-foam/">Open-cell spray foam</a>
+        </div>
+        <div>
+          <h3>Closed-cell</h3>
+          <p>Dense and rigid. Most R-value per inch, resists moisture, bonds to masonry and steel.</p>
+          <dl>
+            <dt>Density</dt><dd>About 2 lb per cubic foot</dd>
+            <dt>R-value</dt><dd>About R-6.5 per inch</dd>
+            <dt>Vapor</dt><dd>Low permeability at its rated thickness</dd>
+            <dt>Water</dt><dd>Resists absorption</dd>
+            <dt>Typical uses</dt><dd>Rim joists, foundations, half-story slopes, floors over garages, steel</dd>
+          </dl>
+          <a href="/insulation/closed-cell-spray-foam/">Closed-cell spray foam</a>
+        </div>
+      </div>
+      <p style="margin-top:1.5rem">Neither foam is better across the board, and in many older-house situations the best answer is neither. <a href="/guides/open-cell-vs-closed-cell-spray-foam/">Read the full comparison</a>.</p>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="row twocol">
+      <div>
+        <p class="kicker">Attics and the rest of the house</p>
+        <h2>Where older Wauwatosa houses lose heat</h2>
+        <p><strong>The half-story.</strong> Bungalows, Capes and other story-and-a-half houses have bedrooms built into the roof, with sloped ceilings, kneewalls and narrow side attics. Cold air from those side attics often flows straight under the bedroom floors. Insulating the slopes and either the kneewalls or the whole roofline is usually the biggest single improvement in these houses.</p>
+        <p><strong>The open attic.</strong> Ranches and many colonials have a simple attic over a flat ceiling. Seal the openings in that ceiling, then blow in deep loose fill. ENERGY STAR recommends about R-60 for an uninsulated attic floor in cold climate zones like ours.</p>
+        <p><strong>The balloon-framed wall.</strong> In many houses built before about the 1930s, wall cavities run unbroken from the basement to the attic. Blocking their tops and bottoms slows the air and adds fire-blocking before the walls are dense-packed.</p>
+        <p><strong>The rim joist.</strong> In nearly every house, the band of framing on top of the foundation leaks cold air all winter. Closed-cell foam fixes it in a day.</p>
+        <p>We do not treat an unvented, foam-insulated attic as an automatic upgrade. It suits half-story attics, attics with ducts and roofs that cannot vent. For a plain attic it adds cost without matching benefit.</p>
+        <p><a href="/insulation/attic-spray-foam/">Attic spray foam</a> · <a href="/insulation/blown-in/">Blown-in insulation</a></p>
+      </div>
+      <div>
+        <figure class="pic">
+          <Pic name="wauwatosa-kneewall-attic-foam" alt="Attic slopes and kneewall framing covered with spray foam" />
+          <figcaption>Illustrative photo of foam on attic slopes and kneewall framing.</figcaption>
+        </figure>
+        <figure class="pic" style="margin-top:1.4rem">
+          <Pic name="wauwatosa-ice-dam-icicles" alt="Long icicles hanging from the roof edge of a house in snow" />
+          <figcaption>Illustrative photo. Heavy icicles usually point to heat escaping into the roof.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sand">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">New work and commercial</p>
+        <h2>New construction and commercial applications</h2>
+      </div>
+      <div class="twocol">
+        <div>
+          <figure class="pic"><Pic name="wauwatosa-new-construction-foam-room" alt="New room framing with spray foam in walls and ceiling" /><figcaption>Illustrative photo of new framing insulated before drywall.</figcaption></figure>
+          <h3 style="margin-top:1.4rem">Additions, rebuilds and new homes</h3>
+          <p>Second stories on bungalows, rear additions, gut remodels and teardown rebuilds are where most new framing appears in Wauwatosa. With the cavities open, insulation can be chosen and installed properly: open-cell foam in deep walls, closed-cell foam at rim joists and roof decks, and careful sealing of the seam where new meets old.</p>
+          <p>Foam goes in after rough-in inspections and before drywall. We check depth and coverage before anything is covered.</p>
+          <p><a href="/insulation/new-construction/">New construction spray foam</a></p>
+        </div>
+        <div>
+          <figure class="pic"><Pic name="wauwatosa-commercial-steel-building" alt="Steel-framed building interior with metal wall panels" /><figcaption>Illustrative photo of a steel building interior.</figcaption></figure>
+          <h3 style="margin-top:1.4rem">Storefronts, offices and steel buildings</h3>
+          <p>Commercial insulation here is mostly renovation: roof decks over top floors, framed walls in tenant fit-outs, sound control between suites, and condensation control on steel shops and garages. Closed-cell foam bonds to steel and masonry and keeps humid air off cold surfaces.</p>
+          <p>Exposed foam generally needs a thermal barrier or tested coating, and we include that in the plan from the start.</p>
+          <p><a href="/insulation/commercial/">Commercial insulation</a> · <a href="/insulation/garage/">Garages and workshops</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ink">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Wisconsin conditions</p>
+        <h2>What a Wauwatosa winter asks of a building</h2>
+        <p>Wisconsin's energy code tables list ten degrees below zero as the winter design temperature for Milwaukee County, and summers are warm and humid. Older houses meet those conditions with walls and attics that were never meant to be insulated, which raises some specific concerns.</p>
+      </div>
+      <ul class="notes">
+        <li><h3>Air leakage in the cold</h3><p>The colder it is, the harder warm air pushes out at the top and draws cold air in at the bottom. Open balloon-frame walls make this worse.</p></li>
+        <li><h3>Ice dams</h3><p>Heat escaping into attics and half-story slopes melts roof snow that refreezes at the eaves. Sealing and insulating the top of the house addresses the cause.</p></li>
+        <li><h3>Moisture in walls and roofs</h3><p>Indoor vapor moves outward all winter. Foam type and vapor control are chosen to keep it off cold sheathing.</p></li>
+        <li><h3>Basements and stone foundations</h3><p>Cool, damp masonry needs moisture-tolerant insulation, and stone foundations need extra care.</p></li>
+        <li><h3>Brick that has to dry</h3><p>Solid masonry walls dry partly to the inside. Insulating them from inside can raise freeze-thaw risk.</p></li>
+        <li><h3>Ventilation and combustion safety</h3><p>Tighter houses need working exhaust fans, and older chimney-vented appliances should be checked after sealing.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Why choose us</p>
+        <h2>Why Wauwatosa owners call us</h2>
+        <p>What we commit to on every job.</p>
+      </div>
+      <ul class="notes">
+        <li><h3>We look before we recommend</h3><p>Framing, wiring, masonry, moisture and ventilation are checked before anything is proposed.</p></li>
+        <li><h3>We protect old finishes</h3><p>Woodwork, plaster, leaded glass, stone and brick are covered before any spraying begins.</p></li>
+        <li><h3>We say when foam is not needed</h3><p>Blown-in insulation, dense-packing or no work at all are all possible answers.</p></li>
+        <li><h3>Itemized, written estimates</h3><p>Area by area: material, inches, R-value, preparation and exclusions.</p></li>
+        <li><h3>Checked work</h3><p>Thickness is gauged across the job and coverage inspected before we leave.</p></li>
+        <li><h3>No inflated claims</h3><p>No guaranteed savings, no invented credentials, no pressure.</p></li>
+      </ul>
+      <p style="margin-top:1.8rem"><a href="/about/">How we work</a></p>
+    </div>
+  </section>
+
+  <section class="band band--sand" aria-labelledby="process-title">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Process</p>
+        <h2 id="process-title">How a project runs</h2>
+        <p>Seven steps on every job. What happens within each step depends on the building, so no two projects are installed exactly alike.</p>
+      </div>
+      <ol class="line">
+        <li><h3>Initial inquiry</h3><p>You describe the property and what you need.</p></li>
+        <li><h3>Project assessment</h3><p>We review areas, access, existing materials and building conditions.</p></li>
+        <li><h3>Material recommendation</h3><p>Open-cell, closed-cell, blown-in or another solution, with reasons.</p></li>
+        <li><h3>Written estimate</h3><p>Scope, material, thickness and price, once measured.</p></li>
+        <li><h3>Preparation</h3><p>The work area is protected and surfaces readied.</p></li>
+        <li><h3>Installation</h3><p>Applied to product requirements and applicable standards.</p></li>
+        <li><h3>Final inspection</h3><p>We review the work with you and explain curing, re-entry and ventilation.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="gallery-title">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Gallery</p>
+        <h2 id="gallery-title">Project gallery</h2>
+        <p>The kinds of work described on this site. Select a photo to see it larger.</p>
+      </div>
+      <ul class="mosaic">
+        {gallery.map((g) => (
+          <li>
+            <button type="button" data-full={`/images/${g.img}-${meta[g.img].widths[0]}.webp`} data-cap={g.cap} data-alt={g.alt} aria-label={`Enlarge: ${g.cap}`}>
+              <Pic name={g.img} alt={g.alt} sizes="(min-width: 900px) 33vw, (min-width: 560px) 50vw, 100vw" />
+              <span>{g.cap}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="mosaic__note">These are licensed stock photographs that illustrate each type of work. They are not photographs of our own completed projects.</p>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged photo">
+      <button type="button" class="lightbox__x" aria-label="Close">×</button>
+      <img src="" alt="" />
+      <p></p>
+    </dialog>
+  </section>
+
+  <section class="band band--sage" aria-labelledby="faq-title">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Questions</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <Ask items={faqs} />
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="row twocol twocol--mid">
+      <div>
+        <p class="kicker">Service area</p>
+        <h2>Serving Wauwatosa, Wisconsin</h2>
+        <p>We work throughout the city, from the prewar streets of the east side and the Washington Highlands to the postwar neighborhoods to the west and north, and the commercial buildings in between. Most Wauwatosa addresses fall in ZIP codes 53213, 53222 and 53226.</p>
+        <p>If your house is a designated landmark or sits in a historic district, some exterior work, such as lifting siding to dense-pack walls, may need city review first. We will flag that during the visit, and the City of Wauwatosa can confirm what applies.</p>
+        <p>Just outside the city? Include your address in the form and we will tell you plainly whether we can take the job.</p>
+        <p><a class="btn btn--plain" href="/service-area/">About our service area</a></p>
+      </div>
+      <div>
+        <h3>Start with a conversation</h3>
+        <p>One cold bedroom or a whole building, it starts the same way: you tell us about it, and we come and look.</p>
+        <p><a class="btn btn--brick" href="#get-a-quote">Get a Free Quote</a></p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const box = document.querySelector<HTMLDialogElement>('.lightbox')!;
+    const img = box.querySelector('img')!;
+    const cap = box.querySelector('p')!;
+    document.querySelectorAll<HTMLButtonElement>('.mosaic button').forEach((b) =>
+      b.addEventListener('click', () => {
+        img.src = b.dataset.full!;
+        img.alt = b.dataset.alt!;
+        cap.textContent = b.dataset.cap!;
+        box.showModal();
+      })
+    );
+    box.querySelector('.lightbox__x')!.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => {
+      if (e.target === box) box.close();
+    });
+  </script>
+</Frame>

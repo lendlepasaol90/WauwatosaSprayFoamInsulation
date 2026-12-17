@@ -1,0 +1,159 @@
+---
+import { site, serviceOptions } from '../data/site.js';
+const { id = 'qf', service = '' } = Astro.props;
+const n = (s) => `${id}-${s}`;
+---
+<form class="estimate" id={id} novalidate data-estimate-form data-endpoint={site.formEndpoint} aria-describedby={n('note')}>
+  <p class="estimate__note" id={n('note')}>Every field except contact preference is required.</p>
+  <div class="estimate__grid">
+    <p class="estimate__f">
+      <label for={n('name')}>Full name</label>
+      <input id={n('name')} name="name" type="text" autocomplete="name" required data-check="name" />
+      <span class="estimate__msg" id={n('name-msg')} hidden></span>
+    </p>
+    <p class="estimate__f">
+      <label for={n('email')}>Email address</label>
+      <input id={n('email')} name="email" type="email" inputmode="email" autocomplete="email" required data-check="email" />
+      <span class="estimate__msg" id={n('email-msg')} hidden></span>
+    </p>
+    <p class="estimate__f">
+      <label for={n('phone')}>Phone number</label>
+      <input id={n('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-check="phone" />
+      <span class="estimate__msg" id={n('phone-msg')} hidden></span>
+    </p>
+    <p class="estimate__f">
+      <label for={n('where')}>Property location or ZIP</label>
+      <input id={n('where')} name="location" type="text" autocomplete="postal-code" required data-check="filled" placeholder="Street, or ZIP such as 53213" />
+      <span class="estimate__msg" id={n('where-msg')} hidden></span>
+    </p>
+    <p class="estimate__f">
+      <label for={n('ptype')}>Property type</label>
+      <select id={n('ptype')} name="property_type" required data-check="filled">
+        <option value="">Select…</option>
+        <option>Residential</option>
+        <option>Commercial</option>
+        <option>New Construction</option>
+        <option>Other</option>
+      </select>
+      <span class="estimate__msg" id={n('ptype-msg')} hidden></span>
+    </p>
+    <p class="estimate__f">
+      <label for={n('svc')}>Service requested</label>
+      <select id={n('svc')} name="service" required data-check="filled">
+        <option value="">Select…</option>
+        {serviceOptions.map((s) => <option selected={s === service}>{s}</option>)}
+      </select>
+      <span class="estimate__msg" id={n('svc-msg')} hidden></span>
+    </p>
+    <p class="estimate__f estimate__f--wide">
+      <label for={n('desc')}>Project description</label>
+      <textarea id={n('desc')} name="details" rows="4" required data-check="desc" placeholder="Roughly when the house or building was built, which areas you want insulated, and what you have noticed"></textarea>
+      <span class="estimate__msg" id={n('desc-msg')} hidden></span>
+    </p>
+    <fieldset class="estimate__f estimate__f--wide estimate__pills">
+      <legend>How should we contact you?</legend>
+      <span>
+        <input type="radio" id={n('c1')} name="contact_method" value="Phone call" checked /><label for={n('c1')}>Phone call</label>
+        <input type="radio" id={n('c2')} name="contact_method" value="Email" /><label for={n('c2')}>Email</label>
+        <input type="radio" id={n('c3')} name="contact_method" value="Text message" /><label for={n('c3')}>Text</label>
+      </span>
+    </fieldset>
+    <p class="estimate__hide" aria-hidden="true">
+      <label for={n('hp')}>Leave blank</label>
+      <input id={n('hp')} name="website_url" type="text" tabindex="-1" autocomplete="off" />
+    </p>
+  </div>
+  <button type="submit" class="btn btn--brick estimate__go"><span data-txt>Send request</span></button>
+  <p class="estimate__out" role="status" aria-live="polite" tabindex="-1" hidden></p>
+  <p class="estimate__small">Your details are used only to reply to this request. <a href="/privacy/">Privacy policy</a>.</p>
+</form>
+
+<script>
+  const checks: Record<string, (v: string) => string> = {
+    filled: (v) => (v.trim() ? '' : 'Please fill this in.'),
+    name: (v) => (v.trim().length > 1 ? '' : 'Please enter your name.'),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Check the email address, for example jo@example.com.'),
+    phone: (v) => {
+      const digits = v.replace(/\D/g, '').length;
+      return digits >= 10 && digits <= 15 ? '' : 'Enter at least 10 digits, including the area code.';
+    },
+    desc: (v) => (v.trim().length >= 10 ? '' : 'Tell us a little about the project (a sentence is enough).'),
+  };
+
+  function run(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+    const msg = checks[el.dataset.check ?? '']?.(el.value) ?? '';
+    const out = document.getElementById(`${el.id}-msg`);
+    if (out) {
+      out.textContent = msg;
+      out.hidden = !msg;
+    }
+    el.setAttribute('aria-invalid', String(Boolean(msg)));
+    if (msg) el.setAttribute('aria-describedby', `${el.id}-msg`);
+    else el.removeAttribute('aria-describedby');
+    return !msg;
+  }
+
+  document.querySelectorAll<HTMLFormElement>('[data-estimate-form]').forEach((form) => {
+    const opened = Date.now();
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement>('[data-check]'));
+    const out = form.querySelector<HTMLElement>('.estimate__out')!;
+    const button = form.querySelector<HTMLButtonElement>('.estimate__go')!;
+    const txt = button.querySelector<HTMLElement>('[data-txt]')!;
+    const label = txt.textContent;
+    const report = (ok: boolean, text: string) => {
+      out.dataset.state = ok ? 'ok' : 'bad';
+      out.textContent = text;
+      out.hidden = false;
+      out.focus();
+    };
+
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => run(el));
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') run(el);
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      out.hidden = true;
+      const failed = fields.filter((el) => !run(el));
+      if (failed.length) {
+        failed[0].focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      // Spam protection: a hidden field people never fill in, and a minimum time on the page.
+      if (data.website_url || Date.now() - opened < 2500) {
+        report(false, 'That did not go through. Please wait a few seconds and send it again.');
+        return;
+      }
+      delete data.website_url;
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        report(false, 'Online requests are not connected yet, so nothing was sent. Please come back and try again soon.');
+        return;
+      }
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      txt.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, page: location.pathname, _subject: `Wauwatosa quote request: ${data.service}` }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        fields.forEach((el) => el.removeAttribute('aria-invalid'));
+        report(true, 'Thanks, your request has been sent. We will contact you the way you asked.');
+      } catch {
+        report(false, 'Sorry, the request could not be sent. Please try again shortly.');
+      } finally {
+        button.disabled = false;
+        form.removeAttribute('aria-busy');
+        txt.textContent = label;
+      }
+    });
+  });
+</script>

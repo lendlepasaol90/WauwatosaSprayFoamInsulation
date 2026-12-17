@@ -1,0 +1,12 @@
+{
+  "origin": "https://wauwatosasprayfoaminsulation.com",
+  "allowBusinessDetails": false,
+  "banned": ["Avondale", "Arizona", "Phoenix", "Maricopa", "Brookfield", "New Berlin", "Bluemound", "Moorland", "desert", "lorem ipsum"],
+  "minWords": { "/": 2500, "service": 1500, "/about/": 800, "/contact/": 500, "/service-area/": 1000 },
+  "servicePages": [
+    "/insulation/spray-foam/", "/insulation/attic-spray-foam/", "/insulation/residential/", "/insulation/commercial/",
+    "/insulation/open-cell-spray-foam/", "/insulation/closed-cell-spray-foam/", "/insulation/blown-in/",
+    "/insulation/new-construction/", "/insulation/garage/",
+    "/guides/spray-foam-insulation-cost/", "/guides/open-cell-vs-closed-cell-spray-foam/"
+  ]
+}

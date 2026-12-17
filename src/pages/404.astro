@@ -1,0 +1,22 @@
+---
+import Frame from '../layouts/Frame.astro';
+import { services } from '../data/site.js';
+---
+<Frame title="Page Not Found | Wauwatosa Spray Foam Insulation" description="The page you were looking for is not here. Find our insulation services and quote form." noindex quote={false}>
+  <header class="intro">
+    <div class="row">
+      <p class="kicker">Error 404</p>
+      <h1>This page could not be found</h1>
+      <p class="lede">The link may be old or the address mistyped. These pages should get you where you meant to go.</p>
+      <p style="margin:1.6rem 0 0"><a class="btn btn--brick" href="/">Back to the homepage</a></p>
+    </div>
+  </header>
+  <div class="article">
+    <h2>Insulation services</h2>
+    <ul>
+      {services.map((s) => <li><a href={s.path}>{s.nav}</a></li>)}
+      <li><a href="/insulation/">All insulation services</a></li>
+      <li><a href="/contact/">Request a free quote</a></li>
+    </ul>
+  </div>
+</Frame>

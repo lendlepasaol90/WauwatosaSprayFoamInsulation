@@ -1,0 +1,204 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
+import '../styles/tosa.css';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site, services } from '../data/site.js';
+
+const {
+  title,
+  description,
+  crumbs = [],
+  schema = [],
+  noindex = false,
+  quote = true,
+  quoteService = '',
+  quoteHeading = 'Tell us about the building',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const here = Astro.url.pathname;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=13&output=embed`;
+const tel = site.phone.replace(/[^\d+]/g, '');
+const quoteHref = quote ? '#get-a-quote' : '/contact/#get-a-quote';
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${site.url}/#company`,
+  name: site.name,
+  url: `${site.url}/`,
+  image: `${site.url}${site.ogImage}`,
+  description: `Spray foam, attic and blown-in insulation for older and newer homes and commercial buildings in ${site.city}, ${site.region}.`,
+  areaServed: { '@type': 'City', name: `${site.city}, ${site.state}` },
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.email ? { email: site.email } : {}),
+};
+const trail = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, site.url).href,
+      })),
+    }
+  : null;
+const blocks = [business, trail, ...schema].filter(Boolean);
+const svc = services.filter((s) => s.kind === 'service');
+const guides = services.filter((s) => s.kind === 'guide');
+const navItems = [
+  { href: '/about/', label: 'About' },
+  { href: '/service-area/', label: 'Service Area' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#7E2F28" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}${site.ogImage}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.url}${site.ogImage}`} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+  </head>
+  <body>
+    <a class="skipper" href="#page">Skip to the main content</a>
+    <header class="top">
+      <div class="row top__bar">
+        <a class="mark" href="/" aria-label={`${site.name}, home page`}>
+          <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#7E2F28"/><path d="M14 30 32 14l18 16" fill="none" stroke="#F6F1E7" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="30" width="24" height="20" fill="none" stroke="#F6F1E7" stroke-width="4"/><path d="M20 38h24M20 44h24" stroke="#C9A46A" stroke-width="3"/></svg>
+          <span class="mark__words"><span class="mark__city">Wauwatosa</span><span class="mark__trade">Spray Foam Insulation</span></span>
+        </a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="sitenav"><span class="burger__lines" aria-hidden="true"></span><span class="burger__label">Menu</span></button>
+        <nav class="sitenav" id="sitenav" aria-label="Main">
+          <ul class="sitenav__list">
+            <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a></li>
+            <li class="drop">
+              <button type="button" class="drop__btn" aria-expanded="false" aria-controls="drop-panel">Services <span class="drop__caret" aria-hidden="true"></span></button>
+              <div class="drop__panel" id="drop-panel">
+                <ul class="drop__svc">
+                  {svc.map((s) => <li><a href={s.path}><strong>{s.nav}</strong></a></li>)}
+                </ul>
+                <div class="drop__side">
+                  <p class="drop__label">Planning guides</p>
+                  <ul>{guides.map((s) => <li><a href={s.path}>{s.nav}</a></li>)}</ul>
+                  <a class="drop__all" href="/insulation/">All insulation services</a>
+                </div>
+              </div>
+            </li>
+            {navItems.map((i) => <li><a href={i.href} aria-current={here === i.href ? 'page' : undefined}>{i.label}</a></li>)}
+          </ul>
+          {site.phone && <a class="sitenav__tel" href={`tel:${tel}`}>{site.phone}</a>}
+          <a class="btn btn--brick sitenav__cta" href={quoteHref}>Get a Free Quote</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page"><slot /></main>
+
+    {quote && (
+      <section class="quoteband" id="get-a-quote" aria-labelledby="quoteband-title">
+        <div class="row quoteband__in">
+          <div class="quoteband__copy">
+            <p class="kicker kicker--light">Free quote</p>
+            <h2 id="quoteband-title">{quoteHeading}</h2>
+            <p>Give us the address, the age of the building if you know it, and what you would like done. We read every request, follow up with questions, and arrange a time to look at the building before putting a number on paper.</p>
+            <ul class="ticks ticks--light">
+              <li>Written estimates list each area, the material, the thickness and the R-value</li>
+              <li>No charge for the visit or the estimate</li>
+              <li>Advice that fits older houses as well as new ones</li>
+            </ul>
+          </div>
+          <div class="quoteband__card"><QuoteForm id="qf" service={quoteService} /></div>
+        </div>
+      </section>
+    )}
+
+    <footer class="foot">
+      <div class="row foot__grid">
+        <div>
+          <p class="foot__brand">{site.name}</p>
+          <p>Insulation for Wauwatosa houses, garages and commercial buildings: spray foam where it pays, blown-in insulation where it is the better buy, and air sealing everywhere.</p>
+          <p class="foot__contact">
+            {site.phone && <><a href={`tel:${tel}`}>{site.phone}</a><br /></>}
+            {site.email && <><a href={`mailto:${site.email}`}>{site.email}</a><br /></>}
+            <a href="/contact/#get-a-quote">Request a quote online</a>
+          </p>
+        </div>
+        <nav aria-label="Footer services">
+          <h2>Services</h2>
+          <ul>{services.map((s) => <li><a href={s.path}>{s.nav}</a></li>)}</ul>
+        </nav>
+        <nav aria-label="Footer company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About Us</a></li>
+            <li><a href="/insulation/">All Insulation Services</a></li>
+            <li><a href="/service-area/">Service Area</a></li>
+            <li><a href="/contact/">Contact Us</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+          </ul>
+        </nav>
+        <div class="foot__map">
+          <h2>Wauwatosa, {site.state}</h2>
+          <iframe title={`Map of ${site.city}, ${site.region}`} src={mapSrc} loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="420" height="230"></iframe>
+          <p>Serving {site.city} in {site.county}. The map is centered on the city and does not mark a business address.</p>
+        </div>
+      </div>
+      <div class="row foot__base">
+        <p>© {new Date().getFullYear()} {site.name}</p>
+        <p><a href="/privacy/">Privacy Policy</a> · <a href="/contact/#get-a-quote">Get a Free Quote</a></p>
+      </div>
+    </footer>
+
+    <script>
+      const burger = document.querySelector<HTMLButtonElement>('.burger')!;
+      const nav = document.getElementById('sitenav')!;
+      burger.addEventListener('click', () => {
+        const open = burger.getAttribute('aria-expanded') !== 'true';
+        burger.setAttribute('aria-expanded', String(open));
+        nav.classList.toggle('sitenav--open', open);
+      });
+      const drop = document.querySelector<HTMLElement>('.drop')!;
+      const dropBtn = drop.querySelector<HTMLButtonElement>('.drop__btn')!;
+      const show = (open: boolean) => {
+        dropBtn.setAttribute('aria-expanded', String(open));
+        drop.classList.toggle('drop--open', open);
+      };
+      dropBtn.addEventListener('click', () => show(dropBtn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('click', (e) => {
+        if (!drop.contains(e.target as Node)) show(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && dropBtn.getAttribute('aria-expanded') === 'true') {
+          show(false);
+          dropBtn.focus();
+        }
+      });
+      nav.querySelectorAll('a[href^="#"]').forEach((a) =>
+        a.addEventListener('click', () => {
+          burger.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('sitenav--open');
+        })
+      );
+    </script>
+  </body>
+</html>

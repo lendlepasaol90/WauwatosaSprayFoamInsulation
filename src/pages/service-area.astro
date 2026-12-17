@@ -1,0 +1,7 @@
+---
+import Article from '../layouts/Article.astro';
+import { loadPage } from '../lib/content.js';
+const page = loadPage('service-area');
+const crumbs = [{ name: 'Service Area', href: '/service-area/' }];
+---
+<Article page={page} crumbs={crumbs} path="/service-area/" />

@@ -1,0 +1,91 @@
+---
+import Frame from './Frame.astro';
+import Pic from '../components/Pic.astro';
+import Ask from '../components/Ask.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { site, services } from '../data/site.js';
+
+const { page, crumbs, path, isService = false, quote = true } = Astro.props;
+const figs = page.figures ?? [];
+const at = { 2: figs[0], 5: figs[1] };
+const related = (page.related ?? []).map((p) => services.find((s) => s.path === p)).filter(Boolean);
+const schema = isService
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: page.service ?? page.h1,
+      serviceType: page.service ?? page.h1,
+      description: page.description,
+      url: `${site.url}${path}`,
+      provider: { '@id': `${site.url}/#company` },
+      areaServed: { '@type': 'City', name: `${site.city}, ${site.state}` },
+    }]
+  : [];
+---
+<Frame title={page.title} description={page.description} crumbs={crumbs} schema={schema} quote={quote} quoteService={page.formService ?? ''} quoteHeading={page.quoteHeading}>
+  <header class="intro">
+    <div class="row">
+      <Crumbs crumbs={crumbs} />
+      <div class="intro__grid">
+        <div>
+          {page.kicker && <p class="kicker">{page.kicker}</p>}
+          <h1>{page.h1}</h1>
+          <p class="lede">{page.lead}</p>
+          {quote && <p style="margin:1.6rem 0 0"><a class="btn btn--brick" href="#get-a-quote">Get a Free Quote</a></p>}
+        </div>
+        {page.glance && (
+          <aside class="glance" aria-label="At a glance">
+            <p>At a glance</p>
+            <ul>{page.glance.map((g) => <li>{g}</li>)}</ul>
+          </aside>
+        )}
+      </div>
+      {page.hero && (
+        <figure class="hero-pic">
+          <Pic name={page.hero} alt={page.heroAlt ?? ''} eager sizes="(min-width: 1250px) 1200px, 100vw" />
+          {page.heroCaption && <figcaption>{page.heroCaption}</figcaption>}
+        </figure>
+      )}
+    </div>
+  </header>
+
+  <article class="article">
+    <Fragment set:html={page.intro} />
+    {page.sections.map((s, i) => (
+      <>
+        <section aria-labelledby={s.id}>
+          <h2 id={s.id}>{s.heading}</h2>
+          <Fragment set:html={s.html} />
+        </section>
+        {at[i] && (
+          <figure class="wide">
+            <Pic name={at[i].img} alt={at[i].alt} sizes="(min-width: 1050px) 1000px, 100vw" />
+            <figcaption>{at[i].caption}</figcaption>
+          </figure>
+        )}
+      </>
+    ))}
+    {page.faqs?.length > 0 && (
+      <section aria-labelledby="questions">
+        <h2 id="questions">Questions we hear about this</h2>
+        <Ask items={page.faqs} />
+      </section>
+    )}
+  </article>
+
+  {related.length > 0 && (
+    <section class="band band--sand" aria-labelledby="related-title">
+      <div class="row">
+        <div class="band__head"><p class="kicker">Related</p><h2 id="related-title">Read next</h2></div>
+        <ul class="related">
+          {related.map((s) => (
+            <li>
+              <Pic name={s.img} alt={s.alt} sizes="(min-width: 820px) 380px, 100vw" />
+              <div><h3><a href={s.path}>{s.nav}</a></h3><p>{s.blurb}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Frame>

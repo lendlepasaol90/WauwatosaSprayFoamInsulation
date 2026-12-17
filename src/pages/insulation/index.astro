@@ -1,0 +1,120 @@
+---
+import Frame from '../../layouts/Frame.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Pic from '../../components/Pic.astro';
+import { services, site } from '../../data/site.js';
+
+const crumbs = [{ name: 'Insulation Services', href: '/insulation/' }];
+const svc = services.filter((s) => s.kind === 'service');
+const guides = services.filter((s) => s.kind === 'guide');
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Insulation services in Wauwatosa, WI',
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.nav, url: `${site.url}${s.path}` })),
+}];
+const matches = [
+  { need: 'An upstairs bedroom under the roof that is cold in winter and hot in summer', go: '/insulation/attic-spray-foam/', label: 'Attic spray foam' },
+  { need: 'An open attic with a few inches of old insulation', go: '/insulation/blown-in/', label: 'Blown-in insulation' },
+  { need: 'Hollow plaster walls you do not want to tear out', go: '/insulation/blown-in/', label: 'Dense-pack blown-in' },
+  { need: 'Cold air at the top of the basement wall', go: '/insulation/closed-cell-spray-foam/', label: 'Closed-cell foam' },
+  { need: 'A room over the garage that never warms up', go: '/insulation/garage/', label: 'Garage insulation' },
+  { need: 'A second-story addition or a gut remodel', go: '/insulation/new-construction/', label: 'New construction' },
+  { need: 'A steel shop roof that drips in winter', go: '/insulation/commercial/', label: 'Commercial insulation' },
+  { need: 'Noise between rooms in a remodel', go: '/insulation/open-cell-spray-foam/', label: 'Open-cell foam' },
+];
+---
+<Frame
+  title="Insulation Services Wauwatosa WI | Spray Foam, Attic, Blown-In"
+  description="Every insulation service from Wauwatosa Spray Foam Insulation: spray foam, attic, residential, commercial, blown-in, new construction and garage insulation."
+  crumbs={crumbs}
+  schema={schema}
+  quoteHeading="Pick a service, or just describe the problem"
+>
+  <header class="intro">
+    <div class="row">
+      <Crumbs crumbs={crumbs} />
+      <div class="intro__grid">
+        <div>
+          <p class="kicker">Services</p>
+          <h1>Insulation Services in Wauwatosa, WI</h1>
+          <p class="lede">Nine services and two planning guides. Each page explains the work, where it fits in an older or newer Wauwatosa building, and when we would suggest something else.</p>
+          <p style="margin:1.6rem 0 0"><a class="btn btn--brick" href="#get-a-quote">Get a Free Quote</a></p>
+        </div>
+        <aside class="glance" aria-label="At a glance">
+          <p>At a glance</p>
+          <ul>
+            <li>Open-cell and closed-cell spray foam</li>
+            <li>Blown-in cellulose and fiberglass</li>
+            <li>Attic sealing and dense-packed walls</li>
+            <li>Homes, additions, garages and commercial buildings</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section class="band band--paper" aria-labelledby="all-services">
+    <div class="row">
+      <div class="band__head">
+        <h2 id="all-services">All services</h2>
+        <p>Start with <a href="/insulation/spray-foam/">spray foam insulation</a> for an overview of the material, or go straight to the part of the building you have in mind.</p>
+      </div>
+      <ul class="zig">
+        {svc.map((s) => (
+          <li>
+            <Pic name={s.img} alt={s.alt} sizes="220px" />
+            <div><h3><a href={s.path}>{s.nav}</a></h3><p>{s.blurb}</p></div>
+            <span class="zig__arrow" aria-hidden="true">→</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--sand" aria-labelledby="by-problem">
+    <div class="row">
+      <div class="band__head">
+        <p class="kicker">Find your starting point</p>
+        <h2 id="by-problem">Match the problem to the service</h2>
+        <p>Most people do not arrive knowing which insulation they need. They know something is wrong. Here are common situations in Wauwatosa homes and buildings and the page that deals with each.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">What you are dealing with</th><th scope="col">Start here</th></tr></thead>
+          <tbody>
+            {matches.map((m) => <tr><td>{m.need}</td><td><a href={m.go}>{m.label}</a></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>A symptom is a clue, not a diagnosis. Two houses with the same complaint can need different fixes, which is why the next step is always a look at the building itself.</p>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="guides">
+    <div class="row twocol">
+      <div>
+        <p class="kicker">Planning guides</p>
+        <h2 id="guides">Read these before collecting estimates</h2>
+        <p>Two guides for owners who want to understand the decision as well as the price.</p>
+        <ul class="related" style="grid-template-columns:1fr 1fr">
+          {guides.map((s) => (
+            <li>
+              <Pic name={s.img} alt={s.alt} sizes="(min-width: 880px) 280px, 50vw" />
+              <div><h3><a href={s.path}>{s.nav}</a></h3><p>{s.blurb}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>How we choose a service for a building</h2>
+        <p>The reasoning is the same whether we are looking at a 1920s bungalow, a 1950s ranch or a new addition.</p>
+        <p><strong>Find the boundary.</strong> Insulation works as a continuous shell around the heated space. In older houses that shell is often broken in predictable places: the half-story, the rim joist, the enclosed porch, the room over the garage.</p>
+        <p><strong>Follow the air.</strong> In winter, warm air escapes at the top of a house and cold air enters at the bottom. Sealing those two zones often matters more than adding R-value in between.</p>
+        <p><strong>Respect moisture.</strong> Indoor vapor moves outward all winter. The material, any vapor control and the way the assembly dries have to suit the building, especially with masonry.</p>
+        <p><strong>Spend where it counts.</strong> Foam where its strengths are needed, blown-in insulation where it does the same job for less.</p>
+        <p>More about <a href="/about/">how we work</a> and <a href="/service-area/">where we work</a>.</p>
+      </div>
+    </div>
+  </section>
+</Frame>

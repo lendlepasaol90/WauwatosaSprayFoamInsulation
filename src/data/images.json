@@ -1,0 +1,154 @@
+{
+ "wauwatosa-tudor-home-winter": {
+  "w": 1600,
+  "h": 1280,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-brick-home-gable": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-attic-ductwork-inspection": {
+  "w": 1600,
+  "h": 1082,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-attic-installer-respirator": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-outbuilding-metal-roof": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-installer-ladder-wall": {
+  "w": 1000,
+  "h": 1503,
+  "widths": [
+   1000,
+   500
+  ]
+ },
+ "wauwatosa-open-cell-roof-deck": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-commercial-steel-building": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-blown-in-attic": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-foamed-room-walls-ceiling": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-kneewall-attic-foam": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-garage-framing": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-attic-foam-ductwork": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-ice-dam-icicles": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-new-construction-foam-room": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-basement-wall-foam": {
+  "w": 1600,
+  "h": 1066,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-installer-ceiling-joists": {
+  "w": 1000,
+  "h": 1503,
+  "widths": [
+   1000,
+   500
+  ]
+ },
+ "wauwatosa-installer-floor-foam": {
+  "w": 1600,
+  "h": 987,
+  "widths": [
+   1600,
+   800
+  ]
+ },
+ "wauwatosa-closed-cell-floor-bays": {
+  "w": 1600,
+  "h": 995,
+  "widths": [
+   1600,
+   800
+  ]
+ }
+}

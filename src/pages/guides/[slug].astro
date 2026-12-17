@@ -1,0 +1,18 @@
+---
+import Article from '../../layouts/Article.astro';
+import { loadPage } from '../../lib/content.js';
+import { services } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return services
+    .filter((s) => s.path.startsWith('/guides/'))
+    .map((s) => ({ params: { slug: s.path.split('/')[2] }, props: { svc: s } }));
+}
+const { svc } = Astro.props;
+const page = loadPage(svc.file);
+const crumbs = [
+  { name: 'Insulation Services', href: '/insulation/' },
+  { name: page.crumb ?? svc.nav, href: svc.path },
+];
+---
+<Article page={page} crumbs={crumbs} path={svc.path} isService />

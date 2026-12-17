@@ -1,0 +1,45 @@
+---
+import Frame from '../layouts/Frame.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { loadPage } from '../lib/content.js';
+import { site } from '../data/site.js';
+const page = loadPage('contact');
+const crumbs = [{ name: 'Contact Us', href: '/contact/' }];
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=13&output=embed`;
+const first = page.sections.slice(0, 1);
+const rest = page.sections.slice(1);
+---
+<Frame title={page.title} description={page.description} crumbs={crumbs} quoteHeading="Quote request form">
+  <header class="intro">
+    <div class="row">
+      <Crumbs crumbs={crumbs} />
+      <p class="kicker">{page.kicker}</p>
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.lead}</p>
+      <p style="margin:1.6rem 0 0"><a class="btn btn--brick" href="#get-a-quote">Go to the form</a></p>
+    </div>
+  </header>
+  <div class="row contactgrid">
+    <article class="contactgrid__copy">
+      {[...first, ...rest].map((s) => (
+        <section aria-labelledby={s.id}>
+          <h2 id={s.id}>{s.heading}</h2>
+          <Fragment set:html={s.html} />
+        </section>
+      ))}
+    </article>
+    <aside class="contactgrid__side" aria-label="Map and service area">
+      <iframe title={`Map of ${site.city}, ${site.region}`} src={mapSrc} loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="460" height="360"></iframe>
+      <p>Map centered on {site.city}, {site.region}. It shows the city we serve, not a business address.</p>
+      <p><strong>Service area:</strong> {site.city}, {site.county}. Mainly ZIP codes {site.zips.join(', ')}.</p>
+    </aside>
+  </div>
+</Frame>
+<style>
+  .contactgrid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(2rem, 5vw, 4rem); padding: clamp(2.5rem, 6vw, 4.5rem) 0; align-items: start; }
+  .contactgrid h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); padding-top: 0.6rem; border-top: 1px solid var(--line); }
+  .contactgrid__side { position: sticky; top: 100px; background: var(--paper); border: 1px solid var(--line); padding: 1rem; font-size: 0.92rem; }
+  .contactgrid__side iframe { width: 100%; height: 320px; border: 0; }
+  .contactgrid__side p { margin: 0.8rem 0 0; color: var(--muted); }
+  @media (max-width: 900px) { .contactgrid { grid-template-columns: 1fr; } .contactgrid__side { position: static; } }
+</style>
