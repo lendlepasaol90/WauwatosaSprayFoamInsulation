@@ -69,7 +69,7 @@ Three points help when you are comparing options:
 
 1. **R-value only means something with a thickness attached.** Two inches and four inches of the same foam are very different jobs. Insist on both numbers in an estimate.
 2. **Aged values are the honest ones.** The Department of Energy notes that closed-cell foam can lose a little R-value over time as some of its insulating gas escapes. Manufacturers publish aged figures for that reason.
-3. **Targets vary by location.** ENERGY STAR recommends roughly R-49 to R-60 for attic floors in cold climate zones such as ours. Walls, rim joists and foundations have different, lower targets.
+3. **Targets vary by location.** ENERGY STAR recommends roughly R-49 to R-60 for attic floors in cold climate zones such as ours. Walls, rim joists and foundations are held to their own, smaller numbers.
 
 ## Where foam suits an older Wauwatosa house
 

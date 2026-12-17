@@ -7,7 +7,7 @@ lead: "What information this website collects, how it is used, and what you can 
 
 *Last updated: December 2026*
 
-This policy applies to wauwatosasprayfoaminsulation.com, the website of Wauwatosa Spray Foam Insulation. The business owner should review it, with legal advice where appropriate, before relying on it.
+This policy applies to wauwatosasprayfoaminsulation.com, the website of Wauwatosa Spray Foam Insulation. It is a starting draft: the owner should check it, ideally with a lawyer, before it is relied on.
 
 ## Information you give us
 
@@ -29,7 +29,7 @@ We do not sell or rent personal information.
 
 ## Sharing
 
-We share information only with service providers that help run the business, such as the service that delivers form messages to us and the company that hosts the website, and only for those purposes. We may also disclose information where the law requires it.
+We share information only with service providers that help run the business, such as the service that delivers form messages to us and the company that hosts the website, and only for those purposes. Information may also be disclosed if a legal obligation requires it.
 
 ## Keeping it
 
@@ -37,7 +37,7 @@ We keep inquiry details for as long as needed to respond and to maintain ordinar
 
 ## Security
 
-We take reasonable steps to protect what you send. No website is perfectly secure, so please do not include payment information or identification numbers in the form.
+Reasonable precautions are used to protect what you submit. No website is perfectly secure, so please do not include payment information or identification numbers in the form.
 
 ## Your requests
 

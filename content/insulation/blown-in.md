@@ -158,6 +158,6 @@ Finding these takes patience, and it is the difference between a wall that is tr
 
 ## What happens on the day
 
-The blowing machine stays outside on the truck and a hose runs to the attic or the wall. Floors and the area around the hatch are protected. Air sealing, baffles and fixture covers go in first. The insulation is blown from the far end toward the hatch. The hatch is sealed and insulated, and we show you the depth markers and photographs.
+The blowing machine stays outside on the truck and a hose runs to the attic or the wall. Drop cloths go down on the floors and around the hatch. Air sealing, baffles and fixture covers go in first. The insulation is blown from the far end toward the hatch. The hatch is sealed and insulated, and we show you the depth markers and photographs.
 
 There is no re-occupancy period. You can stay home throughout. For how the price is worked out, see the [cost guide](/guides/spray-foam-insulation-cost/).

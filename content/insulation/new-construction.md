@@ -159,4 +159,4 @@ Light commercial new construction follows the same sequence, with insulation lev
 
 ## Getting an estimate
 
-Send plans if you have them, or the size, wall framing, roof type and schedule if you do not. You will get back an itemized estimate with alternates where a real choice exists. The [cost guide](/guides/spray-foam-insulation-cost/) explains what drives each line.
+Send plans if you have them, or the size, wall framing, roof type and schedule if you do not. Expect an itemized estimate in return, with alternate prices wherever there is a genuine choice to make. The [cost guide](/guides/spray-foam-insulation-cost/) explains what drives each line.

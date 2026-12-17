@@ -44,7 +44,7 @@ Closed-cell spray foam is a medium-density polyurethane, about two pounds per cu
 
 From that structure:
 
-- **High R-value.** The EPA lists closed-cell foam at approximately R-6.5 per inch.
+- **High R-value.** By the EPA's figures, closed-cell foam provides roughly R-6.5 for every inch.
 - **Rigidity.** It cannot be pressed in by hand.
 - **Low water uptake.** Sealed cells do not wick.
 - **Low vapor permeability.** Vapor has no easy path through.
@@ -71,7 +71,7 @@ In our climate that helps twice over:
 - **In winter,** foam on the inside of a wall or roof keeps indoor moisture from reaching cold sheathing, and its inner face stays warm enough to avoid condensation.
 - **In summer,** foam on a basement wall keeps humid indoor air off cool masonry, where condensation causes musty smells and mold on finishes.
 
-The caution is about stacking vapor barriers. If an assembly already has a low-permeability layer on one side, adding closed-cell foam on the other can trap moisture between them. We look at everything in the wall or roof before setting the thickness.
+The caution is about stacking vapor barriers. Put closed-cell foam on one face of an assembly that already has a vapor-tight layer on the other, and moisture can end up sealed in between. We look at everything in the wall or roof before setting the thickness.
 
 ## Strength
 
@@ -130,7 +130,7 @@ It is not the default best. We usually recommend something else when:
 - **The wall is solid masonry** that needs to dry to the inside.
 - **The assembly must dry toward the side where the foam would go.**
 
-The right material depends on the assembly and what the project requires. The [comparison guide](/guides/open-cell-vs-closed-cell-spray-foam/) lays the two foams side by side.
+Which material is right comes down to the assembly and the job it has to do. The [comparison guide](/guides/open-cell-vs-closed-cell-spray-foam/) lays the two foams side by side.
 
 ## Installation
 

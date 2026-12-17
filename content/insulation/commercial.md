@@ -68,7 +68,7 @@ Typical scope:
 - Joints between new storefront or windows and the existing structure.
 - Sound control in demising walls, exam rooms, conference rooms and restrooms, often with open-cell foam.
 
-A technical note on steel studs: steel conducts heat readily, so cavity insulation between steel studs delivers much less than its nominal R-value. Commercial energy codes account for this, and designers frequently call for continuous insulation outside the framing. Foam in the cavity still provides the air seal.
+A technical note on steel studs: steel conducts heat readily, so cavity insulation between steel studs delivers much less than its nominal R-value. Commercial energy codes account for this, and designers frequently call for continuous insulation outside the framing. The cavity foam remains valuable for the air seal it creates.
 
 ## Restaurants and food service
 
@@ -100,7 +100,7 @@ We do not make general statements about what the code requires for a given build
 
 ## Moisture and condensation
 
-In winter, the air inside an occupied building holds far more moisture than the outdoor air. Wherever that air reaches a cold surface, it condenses. On a steel roof that surface is the panel. On a masonry building it can be the back of the brick behind a furred wall.
+In winter, the air inside an occupied building holds far more moisture than the outdoor air. Any cold surface that air touches becomes a place for water to form. On a steel roof that surface is the panel. On a masonry building it can be the back of the brick behind a furred wall.
 
 Closed-cell foam bonded to the cold surface keeps interior air away from it and resists vapor at its rated thickness. Open-cell foam does not provide the same protection and is reserved for interior and above-grade uses with appropriate vapor control. Uses with heavy moisture loads, such as kitchens, wash areas and pools, need ventilation designed for them.
 

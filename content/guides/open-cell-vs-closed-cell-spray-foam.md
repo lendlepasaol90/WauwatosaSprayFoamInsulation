@@ -156,11 +156,11 @@ And before any of these: **does this spot need foam at all?**
 - Choosing on R-value per inch when space is not limited.
 - Open-cell foam on an exterior wall or roof with no vapor control.
 - Open-cell foam below grade or in a damp crawl space.
-- Closed-cell foam sprayed too thick in one pass.
+- Building closed-cell foam up too fast, in one heavy pass.
 - Insulating the inside of solid masonry without understanding how it dries.
-- Foam left uncovered where a thermal barrier is required.
+- Leaving foam bare in a space where the code calls for a covering.
 - Comparing bids by price without comparing inches.
 
 ## How we use this
 
-At an assessment we go area by area through the questions above and write down a recommendation and the reason for each. Where two options are both sound, you see both priced. More detail is on the [open-cell](/insulation/open-cell-spray-foam/) and [closed-cell](/insulation/closed-cell-spray-foam/) pages.
+At an assessment we go area by area through the questions above and write down a recommendation and the reason for each. When two approaches would both work, both appear in the estimate with their prices. More detail is on the [open-cell](/insulation/open-cell-spray-foam/) and [closed-cell](/insulation/closed-cell-spray-foam/) pages.

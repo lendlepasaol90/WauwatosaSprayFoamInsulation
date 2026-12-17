@@ -42,7 +42,7 @@ Garages in Wauwatosa follow the city's history. Many older lots have a detached 
 
 **What you notice.** A bedroom, office or playroom above the garage is noticeably colder in winter and warmer in summer than the rest of the house. The floor feels chilly.
 
-**Why.** The floor of that room is the garage ceiling. Above the garage drywall there is often a batt of fiberglass lying on the drywall, leaving an air gap under the subfloor. Garage air circulates in that gap. Worse, the joist bays usually continue over the wall into the house with nothing blocking them, so cold air travels into the floor system well beyond the garage.
+**Why.** That room's floor and the garage ceiling are one and the same. Above the garage drywall there is often a batt of fiberglass lying on the drywall, leaving an air gap under the subfloor. Garage air circulates in that gap. Worse, the joist bays usually continue over the wall into the house with nothing blocking them, so cold air travels into the floor system well beyond the garage.
 
 **What fixes it.**
 
@@ -126,7 +126,7 @@ We identify these at the estimate. Whoever hangs the drywall should be part of t
 
 - Empty the garage, or move everything to the center to be covered.
 - Park outside until the re-entry period has passed.
-- Open framing is ideal. If the walls are covered, tell us with what.
+- Open framing is ideal. If they are already finished, let us know what with: drywall, paneling, plywood or something else.
 - Mention anything fixed to the walls that must stay.
 
 ## Tell us about your garage

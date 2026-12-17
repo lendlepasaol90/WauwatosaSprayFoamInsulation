@@ -57,7 +57,7 @@ Spray foam is in our name, and it is a very good material in the right place. It
 - Closed-cell foam goes on in lifts within the manufacturer's limits.
 - Surfaces are dry, clean and warm enough before spraying.
 - Transitions between walls, roofs and foundations are sealed as carefully as the open areas.
-- The work is reviewed before the crew leaves.
+- Nobody leaves until the finished work has been looked over.
 
 ## Keeping you informed
 
@@ -71,7 +71,7 @@ Spray foam is in our name, and it is a very good material in the right place. It
 
 ## Protecting your home
 
-Older houses often have finishes that cannot be replaced: original woodwork, plaster moldings, leaded glass, stone and brick. Foam overspray does not come off. Before spraying we cover floors, windows, trim, fixtures, mechanical equipment and anything stored nearby. In an attic job, the path through the house is protected too.
+Older houses often have finishes that cannot be replaced: original woodwork, plaster moldings, leaded glass, stone and brick. Foam overspray does not come off. Before spraying we cover floors, windows, trim, fixtures, mechanical equipment and anything stored nearby. For attic work, we also cover the route from the front door to the hatch.
 
 Afterward, foam is trimmed where finishes will follow, masking comes down, and waste is bagged and removed. The work area is ventilated during and after application.
 

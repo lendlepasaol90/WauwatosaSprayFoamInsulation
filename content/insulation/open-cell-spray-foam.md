@@ -153,4 +153,4 @@ The picture changes when a specific R-value must fit into limited depth. Open-ce
 
 ## In short
 
-Open-cell foam is an excellent insulation in deep, dry, above-grade framing with vapor control in place. Most problems blamed on it come from using it somewhere else. Tell us about the building and we will tell you whether it fits.
+Open-cell foam is an excellent insulation in deep, dry, above-grade framing with vapor control in place. Most problems blamed on it come from using it somewhere else. Describe your building and we will say honestly whether open-cell foam belongs in it.

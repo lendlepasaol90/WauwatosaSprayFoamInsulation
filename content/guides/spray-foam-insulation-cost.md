@@ -130,7 +130,7 @@ Lay them side by side and check:
 6. **Covering.** Thermal barrier or coating included, excluded or not mentioned.
 7. **Exclusions.** What each contractor says is not theirs.
 
-If an estimate lacks these, ask. Once both are on the same footing, the price difference usually explains itself.
+If an estimate lacks these, ask. Line them up this way and the reason one costs more is usually plain to see.
 
 ## Foam against the alternatives
 
@@ -144,7 +144,7 @@ Insulation and air sealing reduce heat loss, and that reduces energy use. How mu
 
 ## Incentives
 
-Programs come and go. In Wisconsin, Focus on Energy is the statewide program that has offered incentives for insulation and air sealing through participating utilities. Federal tax provisions have covered some insulation in some years. The City of Wauwatosa has also run a housing rehabilitation program aimed at its aging homes. Each has its own eligibility rules. Check current terms directly before relying on any of them. We do not build an assumed rebate into an estimate.
+Programs come and go. Wisconsin utilities have offered insulation and air-sealing incentives through Focus on Energy, the state's efficiency program. Federal tax provisions have covered some insulation in some years. The City of Wauwatosa has also run a housing rehabilitation program aimed at its aging homes. Each has its own eligibility rules. Check current terms directly before relying on any of them. We do not build an assumed rebate into an estimate.
 
 ## How to get your number
 
